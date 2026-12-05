@@ -417,7 +417,7 @@ textarea{resize:vertical}
   <h2 class="sec-h">완성된 그림책 <small>옆으로 넘기거나 화살표를 눌러요</small></h2>
   <div class="reader" id="reader"></div>
   <div class="rnav"><button class="btn" id="rPrev">← 앞으로</button><span id="rPos" class="jua"></span><button class="btn" id="rNext">뒤로 →</button></div>
-  <div class="keep">
+  <div class="keep"><div class="box"><h3>온라인 작품 제출 (시험 운영)</h3><p class="hint">내 그림책을 확인하고 선생님에게 제출해요. 공용 기기에서는 사용하지 마세요.</p><button class="btn pri" id="onlineSubmit">온라인 제출 화면 열기</button></div>
     <div class="box"><h3>보관하기</h3><p class="hint">이 기기의 브라우저에 자동으로 저장돼요. 다른 기기로 옮기거나 선생님께 낼 때는 ‘백업 코드’를 복사해 붙여 넣어요. 사진이 많으면 코드가 길어요.</p><div class="row"><button class="btn pri" id="bCopy">백업 코드 복사</button><span class="hint" id="bMsg"></span></div></div>
     <div class="box"><h3>백업 코드 불러오기</h3><textarea id="bIn" rows="3" placeholder="복사해 둔 백업 코드를 여기에 붙여 넣어요"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="bLoad">불러오기</button></div></div>
     <div class="box"><h3>새로 시작하기</h3><p class="hint">지금 이야기를 지우고 처음부터 시작해요. 지우기 전에 백업 코드를 복사해 두세요.</p><div class="row"><button class="btn" id="bReset">새 이야기 시작</button><button class="btn" id="bSample">예시 이야기 보기</button></div></div>
@@ -1763,6 +1763,8 @@ function start(data) {
 }
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => S);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
+
+ document.getElementById('onlineSubmit').onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));location.href='student.html?grade=34';}catch(e){alert('저장 공간이 부족해요. 백업 파일을 저장한 후 제출 화면에서 가져오세요.');}};
 }
 </script>
 </body>
